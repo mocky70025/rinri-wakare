@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>まだ会える人</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage"><div id="phone">
+
+  <!-- 1. About you -->
+  <section class="screen ob" id="s-profile">
+    <h1 class="title">あなたについて<br>教えてください</h1>
+    <label class="label" style="top:282px" for="name">お名前</label>
+    <input id="name" class="field" type="text" placeholder="山田 太郎" autocomplete="off">
+    <div class="label" style="top:432px">性別</div>
+    <div class="choices" id="gender" style="left:62px;top:485px;gap:14px">
+      <button class="card" data-v="female"><img class="wide" src="assets/gender-female.png" alt=""><span>女性</span></button>
+      <button class="card" data-v="male"><img src="assets/gender-male.png" alt=""><span>男性</span></button>
+    </div>
+    <button class="next" data-next="profile"><span class="next-in"><b>次へ</b><img src="assets/arrow.svg" alt=""></span></button>
+  </section>
+
+  <!-- 2. Who is important -->
+  <section class="screen ob" id="s-relation">
+    <h1 class="title">あなたの<br>大切な人は誰ですか？</h1>
+    <div class="choices grid" id="relation">
+      <button class="card" data-v="mother"><img class="wide" src="assets/rel-mother.png" alt=""><span>お母さん</span></button>
+      <button class="card" data-v="father"><img src="assets/rel-father.png" alt=""><span>お父さん</span></button>
+      <button class="card" data-v="grand"><img class="wide" src="assets/rel-grand.png" alt=""><span>祖父母</span></button>
+      <button class="card" data-v="sibling"><img src="assets/rel-sibling.png" alt=""><span>兄弟・姉妹</span></button>
+      <button class="card" data-v="friend"><img class="wide" src="assets/rel-friend.png" alt=""><span>友達</span></button>
+      <button class="card" data-v="lover"><img src="assets/rel-lover.png" alt=""><span>恋人</span></button>
+    </div>
+    <button class="next" data-next="relation"><span class="next-in"><b>次へ</b><img src="assets/arrow.svg" alt=""></span></button>
+  </section>
+
+  <!-- 3. Memory -->
+  <section class="screen ob" id="s-memory">
+    <h1 class="title">その人との思い出を<br>教えてください</h1>
+    <img class="memory-img" src="assets/memory.png" alt="">
+    <textarea id="memory" class="memo" placeholder="一緒に行ったところや、&#10;その人の好きなところなど"></textarea>
+    <p class="note">※記録として残らないので自由に回答してください</p>
+    <button class="next" data-next="memory"><span class="next-in"><b>体験を始める</b><img src="assets/arrow.svg" alt=""></span></button>
+  </section>
+
+  <!-- LINE-style chat -->
+  <section class="screen" id="s-chat">
+    <div class="line-header">
+      <div class="row top"><b>16:42</b><i class="island"></i><span class="pre">•••  ▰</span></div>
+      <div class="row bar"><span class="back">‹</span><b id="chat-name">お母さん</b><span class="pre">☎  ≡</span></div>
+    </div>
+    <div id="chat-area"><div id="chat-log"></div></div>
+    <div class="composer">
+      <span class="plus">+</span>
+      <img src="assets/icon-image.svg" alt="">
+      <img src="assets/icon-camera.svg" alt="">
+      <div class="input">Aa</div>
+      <svg class="mic" viewBox="0 0 22 24" fill="none" stroke="#20252a" stroke-width="2" stroke-linecap="round"><rect x="7" y="1.5" width="8" height="14" rx="4" fill="#20252a"/><path d="M3.5 11.5a7.5 7.5 0 0 0 15 0"/><path d="M11 19v3.5M7 22.5h8"/></svg>
+    </div>
+  </section>
+
+  <!-- Calling -->
+  <section class="screen" id="s-call">
+    <div class="status"><span class="t">16:45</span><i class="island dark"></i><span class="pre">•••  ▰</span></div>
+    <p class="line-label">LINE</p>
+    <img class="peer" id="call-photo" src="assets/call-mother.png" alt="">
+    <p class="peer-name" id="call-name">お母さん</p>
+    <p class="peer-state" id="call-state">発信中…</p>
+    <div class="ctl" style="left:50px"><img src="assets/call-btn.svg" alt=""><svg viewBox="0 0 28 28"><path d="M4 10.5h5l7-5.5v18l-7-5.5H4z" fill="#fff"/><path d="M5 4l18 20" stroke="#4a5358" stroke-width="5" stroke-linecap="round"/><path d="M5 4l18 20" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>消音</span></div>
+    <div class="ctl" style="left:167.5px"><img src="assets/call-btn.svg" alt=""><svg viewBox="0 0 28 28"><path d="M3 10.5h5l7-5.5v18l-7-5.5H3z" fill="#fff"/><path d="M18.5 10a5.5 5.5 0 0 1 0 8M21.5 7a9.5 9.5 0 0 1 0 14" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>スピーカー</span></div>
+    <div class="ctl" style="left:285px"><img src="assets/call-btn.svg" alt=""><svg viewBox="0 0 28 28"><rect x="3" y="7.5" width="14.5" height="13" rx="3" fill="#fff"/><path d="M19.5 12.5l5.5-3.5v10l-5.5-3.5z" fill="#fff"/></svg><span>ビデオ</span></div>
+    <div class="end"><img src="assets/call-end.svg" alt=""><img class="ph" src="assets/call-phone.svg" alt=""></div>
+    <i class="home-bar"></i>
+  </section>
+
+  <!-- Reflection -->
+  <section class="screen" id="s-end">
+    <h2>あなたには、<br>まだ会える人がいる。</h2>
+    <p class="ask">次に会ったとき、何をしたいですか？</p>
+    <p class="fiction">この体験は架空のシナリオです。</p>
+  </section>
+
+</div></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

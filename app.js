@@ -1,0 +1,145 @@
+const $ = (s) => document.querySelector(s);
+const phone = $("#phone");
+const log = $("#chat-log");
+const state = { gender: null, relation: null };
+let timers = [];
+
+function fit() {
+  const s = Math.min(window.innerWidth / 393, window.innerHeight / 852, 1.25);
+  phone.style.transform = `scale(${s})`;
+}
+addEventListener("resize", fit);
+fit();
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("on", el.id === id));
+}
+const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+function pick(groupId, key) {
+  $(groupId).addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    $(groupId).querySelectorAll(".card").forEach((c) => c.classList.toggle("sel", c === card));
+    state[key] = card.dataset.v;
+  });
+}
+pick("#gender", "gender");
+pick("#relation", "relation");
+
+function reject(el) {
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+}
+
+document.querySelectorAll(".next").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const step = btn.dataset.next;
+    if (step === "profile") {
+      if (!state.gender) return reject($("#gender"));
+      show("s-relation");
+    } else if (step === "relation") {
+      if (!state.relation) return reject($("#relation"));
+      show("s-memory");
+    } else {
+      startExperience();
+    }
+  });
+});
+
+// ---------- chat ----------
+function el(tag, cls, html) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html != null) n.textContent = html;
+  return n;
+}
+
+function addMsg(m, avatar) {
+  const [side, text, time] = m;
+  let row;
+  if (side === "d") {
+    row = el("div", "msg d");
+    row.append(el("div", "pill", text));
+  } else if (side === "r") {
+    row = el("div", "msg r");
+    const img = el("img");
+    img.src = avatar;
+    img.alt = "";
+    row.append(img, el("div", "bub", text), el("span", "tm", time));
+  } else {
+    row = el("div", "msg s");
+    row.append(el("span", "tm", (side === "s" ? "既読 " : "") + time), el("div", "bub", text));
+  }
+  log.append(row);
+  scrollBottom();
+}
+
+function addNotice() {
+  const n = el("div", "notice");
+  n.append(el("b", null, "地震情報（展示用）"), el("span", null, "大切な人が暮らす地域で強い地震が発生"));
+  log.append(n);
+}
+
+function scrollBottom() {
+  const over = Math.max(0, log.offsetHeight - 650);
+  log.style.transform = `translateY(${-over}px)`;
+}
+
+const AVATARS = { mother: "mother", father: "father", grand: "grand", sibling: "sibling", friend: "friend", lover: "lover" };
+
+function startExperience() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  const key = state.relation;
+  const c = CONTACTS[key];
+  const avatar = `assets/avatar-${AVATARS[key]}.png`;
+
+  $("#chat-name").textContent = c.name;
+  $("#call-name").textContent = c.name;
+  $("#call-photo").src = `assets/call-${AVATARS[key]}.png`;
+  log.innerHTML = "";
+  log.style.transition = "none";
+  log.style.transform = "translateY(0)";
+  void log.offsetWidth;
+  log.style.transition = "";
+
+  c.history.forEach((m) => addMsg(m, avatar));
+  scrollBottom();
+  show("s-chat");
+
+  // History 5s, then one message every 2.5s, quake notice, 5s, then the call.
+  addToday(c, avatar);
+}
+
+function addToday(c, avatar) {
+  let t = 5000;
+  c.today.forEach((m, i) => {
+    later(() => {
+      if (i === 0) addMsg(["d", "今日"], avatar);
+      addMsg(m, avatar);
+    }, t);
+    t += 2500;
+  });
+  later(() => {
+    addNotice();
+    addMsg(QUAKE_REPLY, avatar);
+  }, t);
+  t += 5000;
+  later(() => startCall(avatar), t);
+}
+
+function startCall(avatar) {
+  const state_ = $("#call-state");
+  state_.textContent = "発信中…";
+  show("s-call");
+  later(() => (state_.textContent = "呼び出し中…"), 1000);
+  later(() => {
+    AFTER.forEach((m) => addMsg(m, avatar));
+    show("s-chat");
+    later(() => show("s-end"), 12000);
+  }, 8000);
+}
+
+show("s-profile");
