@@ -26,7 +26,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; color: #467243; font-size: 14px; transition: background .15s; }
 .card.sel { background: #dfe8d0; }
 .card img { width: 84px; height: 84px; margin-bottom: -13px; object-fit: cover; pointer-events: none; flex: none; }
-.card img.wide { width: 100%; }
+/* The mother art is drawn ~9% smaller than the father's; match them, keeping the shoulders' baseline. */
+.card[data-v="mother"] img { transform-origin: 50% 76.4%; transform: translateY(1.7px) scale(1.09); }
 .card span { height: 20px; line-height: 20px; width: 100%; text-align: center; white-space: nowrap; flex: none; }
 .shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }

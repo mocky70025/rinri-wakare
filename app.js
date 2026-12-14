@@ -90,6 +90,8 @@ function scrollBottom() {
 const AVATARS = { mother: "mother", father: "father", grand: "grand", sibling: "sibling", friend: "friend", lover: "lover" };
 
 function startExperience() {
+  // Browsers only allow audio after a user gesture, so unlock it on this tap.
+  Sound.unlock();
   timers.forEach(clearTimeout);
   timers = [];
   const key = state.relation;
@@ -119,12 +121,14 @@ function addToday(c, avatar) {
     later(() => {
       if (i === 0) addMsg(["d", "今日"], avatar);
       addMsg(m, avatar);
+      if (m[0] === "r") Sound.notify();
     }, t);
     t += 2500;
   });
   later(() => {
     addNotice();
     addMsg(QUAKE_REPLY, avatar);
+    Sound.alert();
   }, t);
   t += 5000;
   later(() => startCall(avatar), t);
@@ -134,8 +138,12 @@ function startCall(avatar) {
   const state_ = $("#call-state");
   state_.textContent = "発信中…";
   show("s-call");
-  later(() => (state_.textContent = "呼び出し中…"), 1000);
   later(() => {
+    state_.textContent = "呼び出し中…";
+    Sound.ringStart();
+  }, 1000);
+  later(() => {
+    Sound.ringStop();
     AFTER.forEach((m) => addMsg(m, avatar));
     show("s-chat");
     later(() => show("s-end"), 12000);
