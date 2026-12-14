@@ -101,3 +101,6 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 #s-end h2 { position: absolute; left: 30px; width: 333px; top: 310px; font-size: 28px; font-weight: 700; line-height: 32px; }
 #s-end .ask { position: absolute; left: 30px; width: 333px; top: 440px; font-size: 16px; line-height: 18px; }
 #s-end .fiction { position: absolute; left: 30px; width: 333px; top: 740px; font-size: 12px; line-height: 14px; color: #a7b1b6; }
+
+/* The female art's hair makes it read larger than the male's; shrink it around the shoulders' baseline. */
+#gender .card[data-v="female"] img { transform-origin: 50% 81%; transform: scale(.955); }
