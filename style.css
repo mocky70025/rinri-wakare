@@ -1,9 +1,9 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: #e8e4de; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: #e8e4de; overflow: hidden; overscroll-behavior: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
 body { font-family: "Noto Sans JP", sans-serif; }
 button { font: inherit; border: 0; background: none; cursor: pointer; }
 
-#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: fixed; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 #phone { position: relative; width: 393px; height: 852px; flex: none; overflow: hidden; background: #faf7f3;
   box-shadow: 0 10px 40px rgba(0,0,0,.18); transform-origin: center; }
 

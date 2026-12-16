@@ -20,7 +20,12 @@ function fit() {
 // Some in-app launches report a small viewport at first without a later window resize.
 new ResizeObserver(fit).observe($("#stage"));
 addEventListener("pageshow", fit);
-document.addEventListener("focusout", () => setTimeout(fit, 300));
+document.addEventListener("focusout", () => setTimeout(() => {
+  scrollTo(0, 0);
+  fit();
+}, 300));
+// Nothing here scrolls, and iOS would still drag the page despite overflow: hidden.
+document.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("on", el.id === id));
