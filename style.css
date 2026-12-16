@@ -31,6 +31,9 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 .card span { height: 20px; line-height: 20px; width: 100%; text-align: center; white-space: nowrap; flex: none; }
 .shake { animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+/* translate, not transform, so the fit() scale on #phone is kept. */
+#phone.quake { animation: quake .4s linear 8; }
+@keyframes quake { 20% { translate: -5px 2px; } 40% { translate: 4px -3px; } 60% { translate: -4px -1px; } 80% { translate: 5px 2px; } }
 
 .next { position: absolute; left: 56px; top: calc(710px * var(--v, 1)); width: 294px; height: 67px; border-radius: 40px; background: #467243; color: #fff; }
 .next-in { position: absolute; left: calc(50% - 6.5px); top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 10px; white-space: nowrap; margin-top: .5px; }

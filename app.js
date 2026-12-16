@@ -107,6 +107,7 @@ function startExperience() {
   $("#call-name").textContent = c.name;
   $("#call-photo").src = `assets/call-${AVATARS[key]}.png`;
   log.innerHTML = "";
+  phone.classList.remove("quake");
   log.style.transition = "none";
   log.style.transform = "translateY(0)";
   void log.offsetWidth;
@@ -130,7 +131,15 @@ function addToday(c, avatar) {
     }, t);
     t += 2500;
   });
-  later(() => showPush(avatar), t);
+  later(quake, t);
+  later(() => showPush(avatar), t + 4000);
+}
+
+// The visitor feels a weak tremor first; iPhones ignore vibrate, so the screen carries it.
+function quake() {
+  phone.classList.add("quake");
+  navigator.vibrate?.([400, 100, 300, 100, 600, 200, 300]);
+  later(() => phone.classList.remove("quake"), 3200);
 }
 
 // ---------- news push -> video on the monitor -> messages -> call ----------
@@ -192,8 +201,8 @@ function playVideo(avatar) {
 }
 
 function afterVideo(avatar) {
-  BEFORE_CALL.forEach((m, i) => later(() => addMsg(m, avatar), 1500 + i * 2500));
-  later(() => readyToCall(avatar), 1500 + BEFORE_CALL.length * 2500);
+  BEFORE_CALL.forEach((m, i) => later(() => addMsg(m, avatar), 800 + i * 1200));
+  later(() => readyToCall(avatar), 800 + BEFORE_CALL.length * 1200);
 }
 
 function readyToCall(avatar) {

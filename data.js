@@ -2,6 +2,7 @@
 // Per contact: history (before "今日"), today (one item revealed every 2.5s).
 // Sent after the video, then the visitor taps ☎; AFTER follows the unanswered call.
 const BEFORE_CALL = [
+  ["q", "大丈夫！？", "16:44"],
   ["q", "地震大丈夫？", "16:44"],
   ["q", "今どこにいる？", "16:45"],
 ];
