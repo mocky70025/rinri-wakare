@@ -9,7 +9,7 @@ const Sound = (() => {
     if (!Ctx) return;
     ctx ??= new Ctx();
     ctx.resume();
-    for (const name of ["notify", "ringback"]) {
+    for (const name of ["vibrate", "ringback"]) {
       if (buffers[name]) continue;
       fetch(`assets/sound/${name}.mp3`)
         .then((r) => r.arrayBuffer())
@@ -28,7 +28,7 @@ const Sound = (() => {
     return source;
   }
 
-  const notify = () => play("notify");
+  const notify = () => play("vibrate");
 
   function ringStart() {
     ringStop();
