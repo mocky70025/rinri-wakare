@@ -44,7 +44,7 @@
     <h1 class="title">その人との思い出を<br>教えてください</h1>
     <img class="memory-img" src="assets/memory.png" alt="">
     <textarea id="memory" class="memo" placeholder="一緒に行ったところや、&#10;その人の好きなところなど"></textarea>
-    <p class="note">※記録として残らないので自由に回答してください</p>
+    <p class="note">※記録として残らないので自由に回答してください<br>♪音が出ます。マナーモードを解除してください</p>
     <button class="next" data-next="memory"><span class="next-in"><b>体験を始める</b><img src="assets/arrow.svg" alt=""></span></button>
   </section>
 
@@ -52,7 +52,7 @@
   <section class="screen" id="s-chat">
     <div class="line-header">
       <div class="row top"><b>16:42</b><i class="island"></i><span class="pre">•••  ▰</span></div>
-      <div class="row bar"><span class="back">‹</span><b id="chat-name">お母さん</b><span class="pre">☎  ≡</span></div>
+      <div class="row bar"><span class="back">‹</span><b id="chat-name">お母さん</b><span class="tools"><button id="call-btn" aria-label="電話をかける">☎</button><span>≡</span></span></div>
     </div>
     <div id="chat-area"><div id="chat-log"></div></div>
     <div class="composer">
@@ -62,6 +62,14 @@
       <div class="input">Aa</div>
       <svg class="mic" viewBox="0 0 22 24" fill="none" stroke="#20252a" stroke-width="2" stroke-linecap="round"><rect x="7" y="1.5" width="8" height="14" rx="4" fill="#20252a"/><path d="M3.5 11.5a7.5 7.5 0 0 0 15 0"/><path d="M11 19v3.5M7 22.5h8"/></svg>
     </div>
+    <button id="push">
+      <i class="play"></i>
+      <span class="body">
+        <small>展示用ニュース・今</small>
+        <b>【速報】大切な人が暮らす地域で強い地震が発生</b>
+      </span>
+    </button>
+    <div id="watch">モニターをご覧ください</div>
   </section>
 
   <!-- Calling -->
@@ -88,6 +96,7 @@
 </div></div>
 <script src="data.js"></script>
 <script src="sound.js"></script>
+<script src="sync.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

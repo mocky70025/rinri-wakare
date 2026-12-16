@@ -67,16 +67,29 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 .msg.s .bub { background: #95e578; }
 .tm { font-size: 10px; color: #50657a; white-space: nowrap; line-height: normal; }
 .pill { padding: 4px 12px; border-radius: 12px; background: #8da5be; color: #fff; font-size: 11px; line-height: normal; }
-.notice { width: 361px; background: #fff1d6; border-radius: 8px; padding: 10px 12px; animation: pop .3s ease-out; white-space: nowrap; }
-.notice b { display: block; font-size: 14px; font-weight: 700; color: #985520; line-height: normal; }
-.notice span { display: block; font-size: 12px; color: #20252a; line-height: normal; }
-
 .composer { position: absolute; left: 0; top: 764px; width: 393px; height: 100px; background: #fff; padding: 12px 14px 10px; display: flex; align-items: flex-start; gap: 12px; z-index: 2; }
 .composer > * { flex: none; }
 .plus { font-size: 25px; line-height: 37px; color: #20252a; }
 .composer img { width: 24px; height: 24px; margin-top: 6.5px; }
 .input { width: 235px; height: 37px; border-radius: 20px; background: #f0f1f2; color: #999; font-size: 15px; line-height: 37px; padding-left: 14px; }
 .mic { width: 22px; height: 24px; margin-top: 6.5px; }
+
+.tools { display: flex; align-items: center; gap: 12px; font-size: 20px; color: #20252a; }
+#call-btn { font-size: 20px; color: inherit; width: 30px; height: 30px; border-radius: 50%; pointer-events: none; }
+#call-btn.ready { pointer-events: auto; background: #06c755; color: #fff; animation: ring 1s infinite; }
+@keyframes ring { from { box-shadow: 0 0 0 0 rgba(6,199,85,.7); } to { box-shadow: 0 0 0 14px rgba(6,199,85,0); } }
+
+#push { position: absolute; left: 8px; top: 8px; width: 377px; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 14px; text-align: left;
+  border-radius: 18px; background: rgba(255,255,255,.97); box-shadow: 0 6px 24px rgba(0,0,0,.25); transform: translateY(-130%); visibility: hidden;
+  transition: transform .35s ease-out, visibility .35s; }
+#push.on { transform: none; visibility: visible; }
+#push .play { flex: none; width: 40px; height: 28px; border-radius: 7px; background: #f00; position: relative; }
+#push .play::after { content: ""; position: absolute; left: 15px; top: 8px; border-left: 12px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+#push small { display: block; font-size: 11px; color: #666; }
+#push b { display: block; font-size: 14px; line-height: 1.5; color: #111; }
+#watch { position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.85); color: #fff; font-size: 18px;
+  opacity: 0; pointer-events: none; transition: opacity .3s; }
+#watch.on { opacity: 1; pointer-events: auto; }
 
 /* ---------- call ---------- */
 #s-call { background: #20272b; color: #fff; }

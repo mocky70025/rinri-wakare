@@ -76,12 +76,6 @@ function addMsg(m, avatar) {
   scrollBottom();
 }
 
-function addNotice() {
-  const n = el("div", "notice");
-  n.append(el("b", null, "地震情報（展示用）"), el("span", null, "大切な人が暮らす地域で強い地震が発生"));
-  log.append(n);
-}
-
 function scrollBottom() {
   const over = Math.max(0, log.offsetHeight - 650);
   log.style.transform = `translateY(${-over}px)`;
@@ -111,7 +105,7 @@ function startExperience() {
   scrollBottom();
   show("s-chat");
 
-  // History 5s, then one message every 2.5s, quake notice, 5s, then the call.
+  // History 5s, then one message every 2.5s, then the news push.
   addToday(c, avatar);
 }
 
@@ -125,13 +119,80 @@ function addToday(c, avatar) {
     }, t);
     t += 2500;
   });
-  later(() => {
-    addNotice();
-    addMsg(QUAKE_REPLY, avatar);
-    Sound.alert();
-  }, t);
-  t += 5000;
-  later(() => startCall(avatar), t);
+  later(() => showPush(avatar), t);
+}
+
+// ---------- news push -> video on the monitor -> messages -> call ----------
+const room = new URLSearchParams(location.search).get("room");
+
+function showPush(avatar) {
+  Sound.notify();
+  $("#push").classList.add("on");
+  $("#push").onclick = () => {
+    $("#push").classList.remove("on");
+    playVideo(avatar);
+  };
+}
+
+function playVideo(avatar) {
+  if (!room || !Sync.ready) return afterVideo(avatar);
+  const run = Math.floor(Math.random() * 1e12);
+  const watch = $("#watch");
+  let done = false;
+  // Never strand the visitor: move on if the monitor does not answer.
+  let fallback = setTimeout(finish, 180000);
+  const fallbackIn = (ms) => {
+    clearTimeout(fallback);
+    fallback = setTimeout(finish, ms);
+  };
+  watch.textContent = "モニターをご覧ください";
+  watch.classList.add("on");
+
+  const close = Sync.watch(room, "status", (msg) => {
+    if (msg.run !== run) return;
+    if (msg.type === "started") fallbackIn((msg.duration + 15) * 1000);
+    if (msg.type === "ended") finish();
+  });
+  request();
+
+  async function request() {
+    if (done) return;
+    const res = await Sync.write(room, "play", { run, at: { ".sv": "timestamp" }, ttl: 20000 }).catch(() => null);
+    if (res?.ok) {
+      watch.textContent = "モニターをご覧ください";
+      fallbackIn(10000);
+    } else if (res?.status === 401) {
+      // The database rules refuse the write while another visitor's video is playing.
+      watch.textContent = "順番をお待ちください…";
+      later(request, 2000);
+    } else {
+      finish();
+    }
+  }
+
+  function finish() {
+    if (done) return;
+    done = true;
+    close();
+    clearTimeout(fallback);
+    watch.classList.remove("on");
+    afterVideo(avatar);
+  }
+}
+
+function afterVideo(avatar) {
+  BEFORE_CALL.forEach((m, i) => later(() => addMsg(m, avatar), 1500 + i * 2500));
+  later(() => readyToCall(avatar), 1500 + BEFORE_CALL.length * 2500);
+}
+
+function readyToCall(avatar) {
+  const btn = $("#call-btn");
+  btn.classList.add("ready");
+  btn.onclick = () => {
+    btn.onclick = null;
+    btn.classList.remove("ready");
+    startCall(avatar);
+  };
 }
 
 function startCall(avatar) {

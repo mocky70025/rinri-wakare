@@ -1,0 +1,18 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        "play": {
+          ".read": true,
+          ".write": "!data.exists() || !newData.exists() || newData.child('run').val() === data.child('run').val() || data.child('at').val() + data.child('ttl').val() < now",
+          ".validate": "newData.hasChildren(['run', 'at', 'ttl'])"
+        },
+        "status": {
+          ".read": true,
+          ".write": true,
+          ".validate": "newData.hasChildren(['run', 'type'])"
+        }
+      }
+    }
+  }
+}

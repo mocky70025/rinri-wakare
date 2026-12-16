@@ -1,8 +1,11 @@
 // Message tuples: [side, text, time]; side "r" = received, "s" = sent (history/today show "既読 time").
-// Per contact: history (before "今日"), today (one item revealed every 2.5s), quake (after the notice), after (post-call).
-const QUAKE_REPLY = ["q", "地震大丈夫？", "16:44"];
-const AFTER = [
+// Per contact: history (before "今日"), today (one item revealed every 2.5s).
+// Sent after the video, then the visitor taps ☎; AFTER follows the unanswered call.
+const BEFORE_CALL = [
+  ["q", "地震大丈夫？", "16:44"],
   ["q", "今どこにいる？", "16:45"],
+];
+const AFTER = [
   ["q", "☎  応答なし", "16:46"],
   ["q", "無事だったら連絡して", "16:48"],
 ];
