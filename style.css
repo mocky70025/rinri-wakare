@@ -48,18 +48,13 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 
 /* ---------- LINE chat ---------- */
 #s-chat { background: #b5c8e0; }
-.line-header { position: absolute; left: 0; top: 0; width: 393px; background: #eaf0f7; padding: 12px 18px; display: flex; flex-direction: column; gap: 18px; z-index: 2; }
+.line-header { position: absolute; left: 0; top: 0; width: 393px; background: #eaf0f7; padding: 12px 18px; z-index: 2; }
 .line-header .row { width: 357px; display: flex; justify-content: space-between; }
-.line-header .top { align-items: flex-start; }
-.line-header .top b { font-size: 13px; font-weight: 700; color: #222; line-height: 18px; }
-.island { width: 105px; height: 24px; border-radius: 15px; background: #161616; display: block; }
-.pre { white-space: pre; font-size: 13px; color: #20252a; line-height: 18px; }
 .line-header .bar { align-items: center; }
 .back { font-size: 27px; color: #20252a; line-height: 36px; }
 .bar b { font-size: 19px; font-weight: 700; color: #222; }
-.bar .pre { font-size: 20px; }
 
-#chat-area { position: absolute; left: 16px; top: 112px; width: 361px; height: calc(100% - 202px); overflow: hidden; }
+#chat-area { position: absolute; left: 16px; top: 70px; width: 361px; height: calc(100% - 160px); overflow: hidden; }
 #chat-log { display: flex; flex-direction: column; gap: 11px; width: 361px; transition: transform .3s ease-out; }
 .msg { width: 361px; display: flex; align-items: flex-end; gap: 5px; animation: pop .3s ease-out; }
 .msg.s { justify-content: flex-end; }
@@ -96,9 +91,6 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 
 /* ---------- call ---------- */
 #s-call { background: #20272b; color: #fff; }
-.status .t { position: absolute; left: 25px; width: 55px; text-align: center; top: 22px; font-size: 14px; line-height: 20px; }
-.status .island { position: absolute; left: 145px; top: 12px; width: 103px; height: 28px; background: #111; }
-.status .pre { position: absolute; left: 316px; width: 56px; text-align: center; top: 22px; color: #fff; line-height: 18px; }
 .line-label { position: absolute; left: 96px; width: 201px; text-align: center; top: calc(86px * var(--v, 1)); font-size: 14px; color: #a7b1b6; line-height: 20px; }
 .peer { position: absolute; left: 136.5px; top: calc(190px * var(--v, 1)); width: 120px; height: 120px; border-radius: 50%; background: #fff; }
 .peer-name { position: absolute; left: 24px; width: 345px; text-align: center; top: calc(334px * var(--v, 1)); font-size: 28px; font-weight: 700; line-height: 40px; }
