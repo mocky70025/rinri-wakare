@@ -15,10 +15,10 @@
   <!-- 1. About you -->
   <section class="screen ob" id="s-profile">
     <h1 class="title">あなたについて<br>教えてください</h1>
-    <label class="label" style="top:282px" for="name">お名前</label>
+    <label class="label" style="top:calc(282px * var(--v, 1))" for="name">お名前</label>
     <input id="name" class="field" type="text" placeholder="山田 太郎" autocomplete="off">
-    <div class="label" style="top:432px">性別</div>
-    <div class="choices" id="gender" style="left:62px;top:485px;gap:14px">
+    <div class="label" style="top:calc(432px * var(--v, 1))">性別</div>
+    <div class="choices" id="gender" style="left:62px;top:calc(485px * var(--v, 1));gap:14px">
       <button class="card" data-v="female"><img src="assets/gender-female.png" alt=""><span>女性</span></button>
       <button class="card" data-v="male"><img src="assets/gender-male.png" alt=""><span>男性</span></button>
     </div>

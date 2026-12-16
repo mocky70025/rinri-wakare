@@ -4,12 +4,23 @@ const log = $("#chat-log");
 const state = { gender: null, relation: null };
 let timers = [];
 
+// On phones, fill the width and let the screen get shorter instead of shrinking the whole frame.
 function fit() {
-  const s = Math.min(window.innerWidth / 393, window.innerHeight / 852, 1.25);
+  // The on-screen keyboard shrinks the viewport on some phones; keep the layout while typing.
+  if (document.activeElement?.matches("input, textarea") && phone.style.transform) return;
+  const { clientWidth: w, clientHeight: h } = $("#stage");
+  const mobile = w < 600;
+  const s = mobile ? Math.min(w / 393, h / 630) : Math.min(w / 393, h / 852, 1.25);
+  const height = mobile ? Math.min(852, h / s) : 852;
+  phone.style.height = `${height}px`;
+  phone.style.setProperty("--v", height / 852);
   phone.style.transform = `scale(${s})`;
+  scrollBottom();
 }
-addEventListener("resize", fit);
-fit();
+// Some in-app launches report a small viewport at first without a later window resize.
+new ResizeObserver(fit).observe($("#stage"));
+addEventListener("pageshow", fit);
+document.addEventListener("focusout", () => setTimeout(fit, 300));
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("on", el.id === id));
@@ -77,7 +88,7 @@ function addMsg(m, avatar) {
 }
 
 function scrollBottom() {
-  const over = Math.max(0, log.offsetHeight - 650);
+  const over = Math.max(0, log.offsetHeight - $("#chat-area").clientHeight);
   log.style.transform = `translateY(${-over}px)`;
 }
 
