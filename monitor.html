@@ -9,6 +9,7 @@
   html, body { height: 100%; background: #000; color: #fff; font-family: sans-serif; }
   video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
   video.on { visibility: visible; }
+  video.on ~ #setup { visibility: hidden; }
   #setup { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; text-align: center; }
   #setup.waiting .prep { display: none; }
   #qr svg { display: block; }
