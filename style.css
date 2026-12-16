@@ -50,7 +50,8 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 #s-chat { background: #b5c8e0; }
 .line-header { position: absolute; left: 0; top: 0; width: 393px; background: #eaf0f7; padding: 12px 18px; z-index: 2; }
 .line-header .row { width: 357px; display: flex; justify-content: space-between; }
-.line-header .bar { align-items: center; }
+.line-header .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.bar .tools { justify-self: end; }
 .back { font-size: 27px; color: #20252a; line-height: 36px; }
 .bar b { font-size: 19px; font-weight: 700; color: #222; }
 
