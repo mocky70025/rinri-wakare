@@ -1,4 +1,4 @@
-// MP3s are from 効果音ラボ (soundeffect-lab.info).
+// ringback: 効果音ラボ (soundeffect-lab.info). vibrate: OtoLogic (otologic.jp), CC BY 4.0, trimmed.
 const Sound = (() => {
   let ctx;
   let ring;

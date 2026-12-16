@@ -116,6 +116,7 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 #s-end { background: #161616; color: #fff; text-align: center; }
 #s-end h2 { position: absolute; left: 30px; width: 333px; top: calc(310px * var(--v, 1)); font-size: 28px; font-weight: 700; line-height: 32px; }
 #s-end .ask { position: absolute; left: 30px; width: 333px; top: calc(440px * var(--v, 1)); font-size: 16px; line-height: 18px; }
+#s-end .credit { position: absolute; left: 30px; width: 333px; top: calc(780px * var(--v, 1)); font-size: 10px; line-height: 12px; color: #7d878c; }
 #s-end .fiction { position: absolute; left: 30px; width: 333px; top: calc(740px * var(--v, 1)); font-size: 12px; line-height: 14px; color: #a7b1b6; }
 
 /* The female art's hair makes it read larger than the male's; shrink it around the shoulders' baseline. */
