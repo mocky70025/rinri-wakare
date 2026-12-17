@@ -132,7 +132,6 @@ function addToday(c, avatar) {
     later(() => {
       if (i === 0) addMsg(["d", "今日"], avatar);
       addMsg(m, avatar);
-      if (m[0] === "r") Sound.notify();
     }, t);
     t += 2500;
   });
