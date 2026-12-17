@@ -11,6 +11,8 @@ qr.addData(link.href);
 qr.make();
 $("#qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 16 });
 $("#warn").hidden = Sync.ready;
+// Hidden text does not fetch its font, and the message is only up for a second.
+document.fonts.load('500 1em "Zen Kaku Gothic New"', $("#look").textContent);
 
 $("#file").addEventListener("change", (e) => {
   const file = e.target.files[0];

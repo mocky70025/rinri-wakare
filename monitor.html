@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>モニター</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; background: #000; color: #fff; font-family: sans-serif; }
@@ -15,7 +16,8 @@
   #qr svg { display: block; }
   #qr rect { fill: #000; }
   #qr path { fill: #fff; }
-  #look { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #000; font-size: 5vw; }
+  #look { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: #000; color: #f1ede6;
+    font: 500 4.2vw "Zen Kaku Gothic New", sans-serif; letter-spacing: .24em; text-indent: .24em; }
   #look.on { display: flex; }
   video.on ~ #look { display: none; }
   #warn { color: #ff8a80; }
@@ -36,6 +38,6 @@
 <div id="look">スマホを見てください</div>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="sync.js"></script>
-<script src="monitor.js?v=2"></script>
+<script src="monitor.js?v=3"></script>
 </body>
 </html>
