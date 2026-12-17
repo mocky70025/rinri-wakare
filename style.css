@@ -114,3 +114,5 @@ button { font: inherit; border: 0; background: none; cursor: pointer; }
 
 /* The female art's hair makes it read larger than the male's; shrink it around the shoulders' baseline. */
 #gender .card[data-v="female"] img { transform-origin: 50% 81%; transform: scale(.955); }
+#clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; z-index: 6; visibility: hidden; }
+#clip.on { visibility: visible; }

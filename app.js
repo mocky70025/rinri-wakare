@@ -148,6 +148,25 @@ function quake() {
 
 // ---------- news push -> video on the monitor -> messages -> call ----------
 const room = new URLSearchParams(location.search).get("room");
+// Opened without the monitor's QR code: the video plays on the phone itself.
+const clip = $("#clip");
+if (!room) {
+  clip.preload = "auto";
+  clip.src = "assets/video/news.mp4";
+}
+
+function playOnPhone(avatar) {
+  clip.classList.add("on");
+  const finish = () => {
+    clip.onended = clip.onerror = null;
+    clip.classList.remove("on");
+    afterVideo(avatar);
+  };
+  clip.onended = clip.onerror = finish;
+  clip.currentTime = 0;
+  // Called straight from the tap, so iOS allows sound.
+  clip.play().catch(finish);
+}
 
 function showPush(avatar) {
   Sound.notify();
@@ -159,7 +178,8 @@ function showPush(avatar) {
 }
 
 function playVideo(avatar) {
-  if (!room || !Sync.ready) return afterVideo(avatar);
+  if (!room) return playOnPhone(avatar);
+  if (!Sync.ready) return afterVideo(avatar);
   const run = Math.floor(Math.random() * 1e12);
   const watch = $("#watch");
   let done = false;
