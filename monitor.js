@@ -41,6 +41,8 @@ function started() {
 
 async function finished() {
   video.classList.remove("on");
+  $("#look").classList.add("on");
+  setTimeout(() => $("#look").classList.remove("on"), 1000);
   await Sync.write(room, "status", { run: play.run, type: "ended" });
   Sync.write(room, "play", null, "DELETE");
 }
